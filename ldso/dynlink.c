@@ -159,6 +159,10 @@ static struct fdpic_dummy_loadmap app_dummy_loadmap;
 
 struct debug *_dl_debug_addr = &debug;
 
+/* As glibc's loader names it: a debugger that runs the loader as its program finds the
+ * list of what is loaded by it, there being no program's DT_DEBUG to read. */
+weak_alias(debug, _r_debug);
+
 extern weak hidden char __ehdr_start[];
 
 extern hidden int __malloc_replaced;
